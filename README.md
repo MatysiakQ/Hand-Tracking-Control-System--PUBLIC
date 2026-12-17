@@ -15,6 +15,8 @@ A computer-vision project that tracks a hand with a camera and mirrors its movem
 
 The camera image is processed by OpenCV and MediaPipe. Hand landmarks are converted into finger and wrist measurements, filtered, and translated into servo commands by the Python controller.
 
+![Version 2.0 robotic hand in its display enclosure](photos/version-2.0/display-enclosure.jpg)
+
 The public repository is a project showcase: it contains photos and demonstration GIFs, not the operational control software, device-specific settings, calibration values, or test suite.
 
 
@@ -126,11 +128,9 @@ These images document the original prototype as it evolved.
 
 ### Version 2.0 — Spring-Return Hand
 
-The updated print and tendon mechanism use servo pull to close each finger and spring return to open it. The current build is shown with its display enclosure.
+The updated print and tendon mechanism use servo pull to close each finger and spring return to open it. The close-up below shows the current hand; the enclosure build is pictured above.
 
 ![Version 2.0 robotic hand](photos/version-2.0/robot-hand.jpg)
-
-![Version 2.0 display enclosure](photos/version-2.0/display-enclosure.jpg)
 
 ---
 
@@ -183,6 +183,8 @@ Software safeguards reduce operational risk but cannot guarantee that a servo or
 ## Public Repository Scope
 
 The public repository is intended to present the project and its prototypes. It does not provide installation instructions because the runtime, hardware configuration, calibration data, and automated tests are maintained separately and are not published here.
+
+Copyright © Adam Jastrzębski and Łukasz Koszołko. All rights reserved.
 
 ---
 
