@@ -184,6 +184,8 @@ Software safeguards reduce operational risk but cannot guarantee that a servo or
 
 The public repository is intended to present the project and its prototypes. It does not provide installation instructions because the runtime, hardware configuration, calibration data, and automated tests are maintained separately and are not published here.
 
+Copyright © Adam Jastrzębski and Łukasz Koszołko. All rights reserved.
+
 ---
 
 ## Technical Highlights
