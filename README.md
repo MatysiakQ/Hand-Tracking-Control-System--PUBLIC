@@ -1,30 +1,26 @@
 # Robotic Hand Tracking Controller
 
-[![Status](https://img.shields.io/badge/Status-Completed-success?style=for-the-badge)](https://github.com/MatysiakQ/Hand-Tracking-Control-System)
-[![Python](https://img.shields.io/badge/Python-3.x-blue?style=for-the-badge&logo=python)](https://www.python.org/)
+[![Python](https://img.shields.io/badge/Python-project-blue?style=for-the-badge&logo=python)](https://www.python.org/)
 [![OpenCV](https://img.shields.io/badge/OpenCV-Computer%20Vision-red?style=for-the-badge&logo=opencv)](https://opencv.org/)
 [![MediaPipe](https://img.shields.io/badge/MediaPipe-Hand%20Tracking-orange?style=for-the-badge)](https://developers.google.com/mediapipe)
-[![LabVIEW](https://img.shields.io/badge/LabVIEW-2025-yellow?style=for-the-badge&logo=ni)](https://www.ni.com/labview/)
-[![Raspberry Pi](https://img.shields.io/badge/Raspberry%20Pi-Middleware-C51A4A?style=for-the-badge&logo=raspberrypi)](https://www.raspberrypi.com/)
+[![Raspberry Pi](https://img.shields.io/badge/Raspberry%20Pi-controller-C51A4A?style=for-the-badge&logo=raspberrypi)](https://www.raspberrypi.com/)
 
 Developed by **Adam Jastrzębski** & **Łukasz Koszołko**
 
-A computer vision project that tracks human hand movement and controls a physical robotic hand using servo motors, MediaPipe hand tracking, LabVIEW integration, and a custom Raspberry Pi middleware layer.
+A computer-vision project that tracks a hand with a camera and mirrors its movement on a 3D-printed robotic hand. The current prototype, Version 2.0, combines a Raspberry Pi, OpenCV, MediaPipe, a PCA9685 servo controller, and six servo axes: five fingers and a rotating wrist.
 
 ---
 
 ## Overview
 
-This project combines computer vision, robotics, and embedded systems to control a physical robotic hand.
+The camera image is processed by OpenCV and MediaPipe. Hand landmarks are converted into finger and wrist measurements, filtered, and translated into servo commands by the Python controller.
 
-A webcam feed is processed using OpenCV and MediaPipe to detect hand landmarks in real time. Finger bending angles are calculated, filtered, and mapped to PWM values used to control servo motors through a PCA9685 controller.
-
-The project also includes a custom middleware layer that enables LabVIEW-based control on Raspberry Pi devices, allowing LabVIEW components and Python-based vision processing to work together.
-
-The repository contains Python control software, LabVIEW project files, STL models used to build the robotic hand and forearm assembly, project photos, and demonstration GIFs.
+The public repository is a project showcase: it contains photos and demonstration GIFs, not the operational control software, device-specific settings, calibration values, or test suite.
 
 
 ## Features
+
+### Version 2.0 — Current Prototype
 
 - Real-time hand tracking
 - Hand landmark detection
@@ -35,13 +31,17 @@ The repository contains Python control software, LabVIEW project files, STL mode
 - Motion smoothing using EMA filtering
 - Deadband filtering
 - Idle and Tracking operating modes
-- Automatic return-to-default position
-- Calibration wave sequence
-- LabVIEW integration
-- Raspberry Pi middleware support
-- Hardware fallback mode
-- Included STL models for the hand and forearm
-- Included LabVIEW assets
+- Spring-assisted finger opening: each finger servo pulls a tendon to close the finger; a spring returns it to the open position
+- Independently controlled rotating wrist
+- Per-axis calibration and a staged demonstration sequence
+- Startup checks, runtime supervision, and an emergency PWM-off path
+- Idle return toward open fingers and a wrist park position
+- Daily logs, including creation of a dated log file on days with no log events
+- 3D-printed hand and forearm prototypes, documented across two design generations
+
+### Version 1.0 — Earlier System
+
+The first system used a LabVIEW integration and a custom Raspberry Pi middleware layer, with a hardware fallback mode for development. It established the original hand-tracking and servo-control workflow; Version 2.0 is a substantial mechanical and software update, not a continuation of that same middleware architecture.
 
 ---
 
@@ -53,11 +53,11 @@ The repository contains Python control software, LabVIEW project files, STL mode
 | Computer Vision | OpenCV |
 | Hand Tracking | MediaPipe |
 | Numerical Computing | NumPy |
-| Servo Control | Adafruit PCA9685 |
-| Hardware Communication | board, busio |
-| Engineering Tools | LabVIEW |
+| Servo Driver | Adafruit CircuitPython PCA9685 |
 | Embedded Platform | Raspberry Pi |
-| CAD Assets | STL Models |
+| Mechanical Design | 3D-printed hand and forearm |
+
+LabVIEW and the Raspberry Pi middleware belong to the historical Version 1.0 architecture; they are not components of the current Version 2.0 controller.
 
 ---
 
@@ -66,59 +66,45 @@ The repository contains Python control software, LabVIEW project files, STL mode
 ```text
 Camera
 ↓
-OpenCV
+OpenCV + MediaPipe
 ↓
-MediaPipe
+Hand landmarks and motion measurements
 ↓
-Hand Landmark Detection
+Filtering and per-axis calibration
 ↓
-Finger Angle Calculation
+Python controller on Raspberry Pi
 ↓
-Signal Smoothing
+PCA9685 → six servos
 ↓
-PWM Mapping
-↓
-Python Control Layer
-↓
-LabVIEW Middleware
-↓
-Raspberry Pi
-↓
-PCA9685
-↓
-Servo Motors
-↓
-Robotic Hand
+3D-printed hand
 ```
 
 ---
 
 ## Application Flow
 
-1. Capture frames from a webcam.
-2. Detect a hand using MediaPipe.
-3. Extract hand landmarks.
-4. Normalize landmarks relative to hand orientation.
-5. Calculate finger bending angles.
-6. Apply smoothing and deadband filtering.
-7. Convert values to PWM ranges.
-8. Send commands through the middleware layer.
-9. Drive servos through the PCA9685 controller.
-10. Replicate finger movement on the robotic hand.
+1. Capture frames from a USB camera.
+2. Detect and track a hand with MediaPipe.
+3. Calculate and filter finger and wrist measurements.
+4. Map measurements through per-axis calibration.
+5. Send servo commands through the PCA9685 controller.
+6. Mirror the movement on the robotic hand.
 
 ---
 
 ## Project Gallery
 
-### Internal Hand Mechanism
+### Version 1.0 — Early Prototype
+
+The original public photos document the first mechanical and software iterations.
 
 ![Internal Mechanism](photos/Hand_Inside.jpg)
 
 ---
 
-### Hardware Development Progress
+### Version 1.0 Development Photos
 
-The images below present hardware development stages from the most recent version to earlier iterations.
+These images document the original prototype as it evolved.
 
 ![Hardware Progress](photos/Work_in_Progres4.jpg)
 
@@ -130,7 +116,7 @@ The images below present hardware development stages from the most recent versio
 
 ---
 
-### Python Hand Tracking Development
+### Hand-Tracking Development
 
 ![Python Tracking](photos/Work_in_Progres_py1.jpg)
 
@@ -138,9 +124,33 @@ The images below present hardware development stages from the most recent versio
 
 ---
 
+### Version 2.0 — Spring-Return Hand
+
+The updated print and tendon mechanism use servo pull to close each finger and spring return to open it. The current build is shown with its display enclosure.
+
+![Version 2.0 robotic hand](photos/version-2.0/robot-hand.jpg)
+
+![Version 2.0 display enclosure](photos/version-2.0/display-enclosure.jpg)
+
+---
+
+### Version 1.0 Software Architecture (Historical)
+
+The original software flow included the LabVIEW integration and Raspberry Pi middleware shown below. This diagram documents Version 1.0, not the current Version 2.0 architecture.
+
+```text
+Camera → OpenCV → MediaPipe hand tracking
+       → Finger-angle calculation and filtering
+       → Python control layer
+       → LabVIEW integration / Raspberry Pi middleware
+       → PCA9685 → servo motors → robotic hand
+```
+
+---
+
 ## Demonstrations
 
-### Full Robotic Hand Demonstration
+### Previously Published Demonstrations
 
 ![Robotic Hand Demo](video/Hand_Tracking.gif)
 
@@ -154,50 +164,25 @@ The images below present hardware development stages from the most recent versio
 
 ## Development Journey
 
-### Hardware Development
+### Version 1.0
 
-- Mechanical hand design
-- Tendon routing improvements
-- Servo integration
-- Electronics assembly
-- Calibration and testing
+- Initial printed hand and forearm prototype
+- Early tendon-driven finger mechanism and tracking demos
 
-### Software Development
+### Version 2.0
 
-- Hand landmark detection
-- Finger angle calculations
-- Motion filtering
-- Servo mapping
-- Raspberry Pi middleware integration
-- LabVIEW communication layer
+- Updated 3D-printed hand and forearm
+- Spring-assisted return: servos pull the tendons to close the fingers; springs reopen them
+- Expanded calibration, a presentation sequence, runtime checks, and fault handling
+- Daily logging for troubleshooting, including quiet days
+
+Software safeguards reduce operational risk but cannot guarantee that a servo or mechanism will not be damaged. They do not replace a physical way to disconnect power.
 
 ---
 
-## Installation
+## Public Repository Scope
 
-### Requirements
-
-- Python 3
-- Webcam
-- PCA9685 controller (optional for hardware control)
-
-### Install Dependencies
-
-```bash
-pip install opencv-python mediapipe numpy adafruit-circuitpython-pca9685
-```
-
-## Configuration
-
-Configuration values are defined directly
-
-Examples include:
-
-- finger smoothing factors
-- deadband thresholds
-- activation timings
-- timeout values
-- PWM ranges
+The public repository is intended to present the project and its prototypes. It does not provide installation instructions because the runtime, hardware configuration, calibration data, and automated tests are maintained separately and are not published here.
 
 ---
 
@@ -223,40 +208,28 @@ Each finger uses independent PWM ranges.
 
 The application operates using IDLE and TRACKING states.
 
-### LabVIEW Middleware
+### Development Mode
 
-A custom middleware layer enables communication between LabVIEW components and Raspberry Pi-based control hardware.
-
-### Hardware Fallback Mode
-
-A DummyPCA implementation allows running the application without physical hardware.
+A development mode allows software work without sending servo commands to physical hardware.
 
 ---
 
 ## Repository Contents
 
-- Python source code
-- LabVIEW project files
-- Raspberry Pi middleware
-- STL models
-- Development photos
-- Demonstration GIFs
-
----
+- Project photos and demonstration GIFs
+- Photographs from the Version 1.0 and Version 2.0 prototypes
 
 ---
 
 ## Testing
 
-Tests are private due to commercial and intellectual property reasons.
-
----
+The automated test suite is not included in this public showcase. No test results or performance measurements are claimed here.
 
 ---
 
 ## Source Code Availability
 
-Source code is private due to commercial and intellectual property reasons.
+The operational source code and hardware-specific calibration/configuration are not included in this public showcase.
 
 ---
 
@@ -280,4 +253,4 @@ Source code is private due to commercial and intellectual property reasons.
 
 ## Acknowledgements
 
-This project was developed collaboratively by Adam Jastrzębski and Łukasz Koszołko as part of a robotics and computer vision system integrating Python, MediaPipe, LabVIEW, Raspberry Pi, and custom-designed mechanical components.
+This project was developed collaboratively by Adam Jastrzębski and Łukasz Koszołko as a robotics and computer-vision system using Python, MediaPipe, Raspberry Pi, and custom 3D-printed mechanical components.
